@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{7A3C1E10-0001-4C00-9000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{7A3C1E10-0001-4C00-9000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\debug">
+      <UniqueIdentifier>{7A3C1E10-0001-4C00-9000-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\utility">
+      <UniqueIdentifier>{7A3C1E10-0001-4C00-9000-000000000004}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\NebulaPch.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Version.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\debug\Assert.cpp">
+      <Filter>src\core\debug</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\utility\PathUtility.cpp">
+      <Filter>src\core\utility</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\utility\StringUtility.cpp">
+      <Filter>src\core\utility</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\NebulaPch.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Version.h">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\debug\Assert.h">
+      <Filter>src\core\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\utility\PathUtility.h">
+      <Filter>src\core\utility</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\utility\StringUtility.h">
+      <Filter>src\core\utility</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

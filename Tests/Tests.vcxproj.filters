@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{7A3C1E10-0003-4C00-9000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{7A3C1E10-0003-4C00-9000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\utility">
+      <UniqueIdentifier>{7A3C1E10-0003-4C00-9000-000000000003}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\VersionTests.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\utility\PathUtilityTests.cpp">
+      <Filter>src\core\utility</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\utility\StringUtilityTests.cpp">
+      <Filter>src\core\utility</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\TestFramework.h">
+      <Filter>src</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

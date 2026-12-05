@@ -16,9 +16,17 @@ DirectX 12 で動く自作のゲームエンジンです。前身の RD ENGINE�
 
 出力は `bin\<構成>\`、中間ファイルは `obj\<プロジェクト>\<構成>\` に置きます。
 
+### テスト
+`Tests` プロジェクトをビルドして `bin\<構成>\Tests.exe` を実行します（失敗した数が終了コードになります）。
+```
+bin\Debug\Tests.exe          すべて
+bin\Debug\Tests.exe String   名前に "String" を含むものだけ
+```
+テストのファイルはエンジンと同じフォルダの並びに置きます（`Engine/src/core/utility/StringUtility.cpp` のテストは `Tests/src/core/utility/StringUtilityTests.cpp`）。
+
 ## フォルダ構成
 
-プロジェクトのフォルダ（`Engine` など）は大文字で始め、それ以外のフォルダ（プロジェクトの中の `src/core` なども含む）は小文字にします。ファイル名は `Version.h` のように大文字で始めます。
+プロジェクトのフォルダ（`Engine` など）は大文字で始め、それ以外のフォルダ（プロジェクトの中の `src/core` なども含む）は小文字にします。ファイル名は `Version.h` のように大文字で始めます（`main.cpp` だけは小文字）。
 
 ```
 Nebula/
@@ -29,8 +37,11 @@ Nebula/
 ├─ Engine/              エンジン本体（静的ライブラリ Nebula.lib）
 │  └─ src/
 │     ├─ NebulaPch.h    プリコンパイル済みヘッダ
-│     └─ core/          バージョン（ここから移植を進める）
+│     └─ core/          バージョン
+│        ├─ debug/      アサート
+│        └─ utility/    文字列・パスの操作
 ├─ Sandbox/             動作確認用のゲーム
+├─ Tests/               自動テスト（TestFramework.h が小さな自前の仕組み）
 ├─ bin/                 出力（ビルドで作られる）
 └─ obj/                 中間ファイル（ビルドで作られる）
 ```
@@ -47,7 +58,11 @@ Nebula/
 ## 移植の状況
 
 - [x] プロジェクトの土台（ソリューション・共通設定・Engine・Sandbox）
-- [ ] Core（ログ・アサート・時間・ファイル・JSON・リフレクション・JobSystem・プロファイラ）
+- [x] Tests（テストの仕組み）
+- [ ] Core
+  - [x] アサート
+  - [x] 文字列・パスの操作（StringUtility / PathUtility）
+  - [ ] ログ・時間・ファイル・JSON・リフレクション・JobSystem・プロファイラ・クラッシュハンドラ
 - [ ] Math
 - [ ] Platform（ウィンドウ・入力）
 - [ ] RHI（D3D12）
@@ -55,4 +70,3 @@ Nebula/
 - [ ] Scene / Components / Runtime
 - [ ] Audio / Physics / AI
 - [ ] Editor（ImGui）とゲーム DLL の分離（Launcher）
-- [ ] Tests

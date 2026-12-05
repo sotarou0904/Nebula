@@ -1,5 +1,6 @@
 #include "NebulaPch.h"
 #include "core/debug/Assert.h"
+#include "core/utility/StringUtility.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -15,11 +16,8 @@ namespace nebula::detail
 
 		// TODO: Logger を移植したら、Logger を通して出力する
 		// /utf-8 でビルドしているので __FILE__ は UTF-8。OutputDebugStringA は ANSI（日本語環境では Shift_JIS）として
-		// 解釈するため、パスに日本語があると化ける。ワイド文字に直して渡す
-		const int length = MultiByteToWideChar(CP_UTF8, 0, text.data(), static_cast<int>(text.size()), nullptr, 0);
-		std::wstring wide(length, L'\0');
-		MultiByteToWideChar(CP_UTF8, 0, text.data(), static_cast<int>(text.size()), wide.data(), length);
-		OutputDebugStringW(wide.c_str());
+		// 解釈するため、パスに日本語があると化ける。UTF-16 に直して W 版で渡す
+		OutputDebugStringW(ToWide(text).c_str());
 
 		std::fputs(text.c_str(), stderr);
 	}

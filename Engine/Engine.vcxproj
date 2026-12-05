@@ -43,11 +43,20 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\**\*.cpp" Exclude="src\NebulaPch.cpp" />
     <ClCompile Include="src\NebulaPch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
-    <ClInclude Include="src\**\*.h" />
+    <ClCompile Include="src\core\Version.cpp" />
+    <ClCompile Include="src\core\debug\Assert.cpp" />
+    <ClCompile Include="src\core\utility\PathUtility.cpp" />
+    <ClCompile Include="src\core\utility\StringUtility.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\NebulaPch.h" />
+    <ClInclude Include="src\core\Version.h" />
+    <ClInclude Include="src\core\debug\Assert.h" />
+    <ClInclude Include="src\core\utility\PathUtility.h" />
+    <ClInclude Include="src\core\utility\StringUtility.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

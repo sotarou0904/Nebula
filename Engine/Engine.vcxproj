@@ -48,6 +48,8 @@
     </ClCompile>
     <ClCompile Include="src\core\Version.cpp" />
     <ClCompile Include="src\core\debug\Assert.cpp" />
+    <ClCompile Include="src\core\log\DebuggerSink.cpp" />
+    <ClCompile Include="src\core\log\Logger.cpp" />
     <ClCompile Include="src\core\utility\PathUtility.cpp" />
     <ClCompile Include="src\core\utility\StringUtility.cpp" />
   </ItemGroup>
@@ -55,6 +57,10 @@
     <ClInclude Include="src\NebulaPch.h" />
     <ClInclude Include="src\core\Version.h" />
     <ClInclude Include="src\core\debug\Assert.h" />
+    <ClInclude Include="src\core\log\DebuggerSink.h" />
+    <ClInclude Include="src\core\log\Logger.h" />
+    <ClInclude Include="src\core\log\LogSink.h" />
+    <ClInclude Include="src\core\log\LogTypes.h" />
     <ClInclude Include="src\core\utility\PathUtility.h" />
     <ClInclude Include="src\core\utility\StringUtility.h" />
   </ItemGroup>

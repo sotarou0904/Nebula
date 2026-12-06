@@ -47,6 +47,7 @@
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\core\VersionTests.cpp" />
+    <ClCompile Include="src\core\log\LoggerTests.cpp" />
     <ClCompile Include="src\core\utility\PathUtilityTests.cpp" />
     <ClCompile Include="src\core\utility\StringUtilityTests.cpp" />
   </ItemGroup>

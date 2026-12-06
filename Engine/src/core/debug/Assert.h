@@ -18,11 +18,14 @@
 
 namespace nebula::detail
 {
-	// 失敗を出力する
+	// 失敗をログ（Error）に出す。場所は ASSERT を書いたファイルと行になる
 	void ReportAssertFailure(const char* expr, const char* file, int line, const std::string& message);
 
-	// 失敗を出力し、デバッガがつながっていれば止めてから終了する
+	// 失敗をログに出し、DebugBreakAndAbort する
 	[[noreturn]] void FailVerify(const char* expr, const char* file, int line, const std::string& message);
+
+	// デバッガがつながっていれば止めてから、プログラムを終了する（VERIFY と Logger::Fatal が使う）
+	[[noreturn]] void DebugBreakAndAbort();
 
 	// メッセージを省略したとき
 	inline std::string AssertMessage() { return {}; }

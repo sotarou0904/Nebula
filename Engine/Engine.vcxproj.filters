@@ -13,6 +13,9 @@
     <Filter Include="src\core\utility">
       <UniqueIdentifier>{7A3C1E10-0001-4C00-9000-000000000004}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\core\log">
+      <UniqueIdentifier>{7A3C1E10-0001-4C00-9000-000000000005}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\NebulaPch.cpp">
@@ -23,6 +26,12 @@
     </ClCompile>
     <ClCompile Include="src\core\debug\Assert.cpp">
       <Filter>src\core\debug</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\log\DebuggerSink.cpp">
+      <Filter>src\core\log</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\log\Logger.cpp">
+      <Filter>src\core\log</Filter>
     </ClCompile>
     <ClCompile Include="src\core\utility\PathUtility.cpp">
       <Filter>src\core\utility</Filter>
@@ -40,6 +49,18 @@
     </ClInclude>
     <ClInclude Include="src\core\debug\Assert.h">
       <Filter>src\core\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\log\DebuggerSink.h">
+      <Filter>src\core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\log\Logger.h">
+      <Filter>src\core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\log\LogSink.h">
+      <Filter>src\core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\log\LogTypes.h">
+      <Filter>src\core\log</Filter>
     </ClInclude>
     <ClInclude Include="src\core\utility\PathUtility.h">
       <Filter>src\core\utility</Filter>

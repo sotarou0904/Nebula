@@ -39,6 +39,7 @@ Nebula/
 │     ├─ NebulaPch.h    プリコンパイル済みヘッダ
 │     └─ core/          バージョン
 │        ├─ debug/      アサート
+│        ├─ log/        ログ（Logger と出力先）
 │        └─ utility/    文字列・パスの操作
 ├─ Sandbox/             動作確認用のゲーム
 ├─ Tests/               自動テスト（TestFramework.h が小さな自前の仕組み）
@@ -62,7 +63,9 @@ Nebula/
 - [ ] Core
   - [x] アサート
   - [x] 文字列・パスの操作（StringUtility / PathUtility）
-  - [ ] ログ・時間・ファイル・JSON・リフレクション・JobSystem・プロファイラ・クラッシュハンドラ
+  - [x] ログ（Logger 本体・出力ウィンドウへの出力）
+  - [ ] ログのファイル出力（FileSink）
+  - [ ] 時間・ファイル・JSON・リフレクション・JobSystem・プロファイラ・クラッシュハンドラ
 - [ ] Math
 - [ ] Platform（ウィンドウ・入力）
 - [ ] RHI（D3D12）

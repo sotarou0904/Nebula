@@ -1,31 +1,28 @@
 #include "NebulaPch.h"
 #include "core/debug/Assert.h"
-#include "core/utility/StringUtility.h"
+#include "core/log/Logger.h"
 
-#include <cstdio>
 #include <cstdlib>
 
 namespace nebula::detail
 {
 	void ReportAssertFailure(const char* expr, const char* file, int line, const std::string& message)
 	{
-		// 「ファイル(行): 」で始めると、Visual Studio の出力ウィンドウでダブルクリックしてその行へ飛べる
-		const std::string text = message.empty()
-			? std::format("{}({}): Assertion failed: {}\n", file, line, expr)
-			: std::format("{}({}): Assertion failed: {} : {}\n", file, line, expr, message);
-
-		// TODO: Logger を移植したら、Logger を通して出力する
-		// /utf-8 でビルドしているので __FILE__ は UTF-8。OutputDebugStringA は ANSI（日本語環境では Shift_JIS）として
-		// 解釈するため、パスに日本語があると化ける。UTF-16 に直して W 版で渡す
-		OutputDebugStringW(ToWide(text).c_str());
-
-		std::fputs(text.c_str(), stderr);
+		std::string text = message.empty()
+			? std::format("Assertion failed: {}", expr)
+			: std::format("Assertion failed: {} : {}", expr, message);
+		// Error は書き終わるまで待つので、このあと止まったり終了したりしてもログは残る
+		Logger::Write(LogLevel::Error, LogCategories::Core, file, static_cast<uint32_t>(line), std::move(text));
 	}
 
 	void FailVerify(const char* expr, const char* file, int line, const std::string& message)
 	{
 		ReportAssertFailure(expr, file, line, message);
+		DebugBreakAndAbort();
+	}
 
+	void DebugBreakAndAbort()
+	{
 		// デバッガがないときに __debugbreak すると、その場で落ちてしまう
 		if (IsDebuggerPresent())
 		{

@@ -10,6 +10,9 @@
     <Filter Include="src\core\utility">
       <UniqueIdentifier>{7A3C1E10-0003-4C00-9000-000000000003}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\core\log">
+      <UniqueIdentifier>{7A3C1E10-0003-4C00-9000-000000000004}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -17,6 +20,9 @@
     </ClCompile>
     <ClCompile Include="src\core\VersionTests.cpp">
       <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\log\LoggerTests.cpp">
+      <Filter>src\core\log</Filter>
     </ClCompile>
     <ClCompile Include="src\core\utility\PathUtilityTests.cpp">
       <Filter>src\core\utility</Filter>

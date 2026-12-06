@@ -1,11 +1,10 @@
 #include "core/Version.h"
-#include <cstdio>
+#include "core/log/Logger.h"
 
-// いまはエンジンとリンクできることを確かめるだけ。
 // ウィンドウとメインループは Platform / Runtime を移植するときに入れる
 int main()
 {
-	const std::string_view version = nebula::GetVersionString();
-	std::printf("%.*s\n", static_cast<int>(version.size()), version.data());
+	nebula::Logger::Initialize();
+	nebula::Logger::Info("Started {}", nebula::GetVersionString());
 	return 0;
 }

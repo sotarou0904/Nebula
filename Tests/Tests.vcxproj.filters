@@ -21,6 +21,9 @@
     <ClCompile Include="src\core\VersionTests.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
+    <ClCompile Include="src\core\log\FileSinkTests.cpp">
+      <Filter>src\core\log</Filter>
+    </ClCompile>
     <ClCompile Include="src\core\log\LoggerTests.cpp">
       <Filter>src\core\log</Filter>
     </ClCompile>

@@ -63,8 +63,7 @@ Nebula/
 - [ ] Core
   - [x] アサート
   - [x] 文字列・パスの操作（StringUtility / PathUtility）
-  - [x] ログ（Logger 本体・出力ウィンドウへの出力）
-  - [ ] ログのファイル出力（FileSink）
+  - [x] ログ（Logger 本体・出力ウィンドウとファイルへの出力。`logs/Nebula.log`、前回までは `logs/history/`）
   - [ ] 時間・ファイル・JSON・リフレクション・JobSystem・プロファイラ・クラッシュハンドラ
 - [ ] Math
 - [ ] Platform（ウィンドウ・入力）

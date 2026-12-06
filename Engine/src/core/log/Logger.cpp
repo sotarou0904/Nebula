@@ -1,6 +1,7 @@
 #include "NebulaPch.h"
 #include "core/log/Logger.h"
 #include "core/log/DebuggerSink.h"
+#include "core/log/FileSink.h"
 
 #include <algorithm>
 #include <atomic>
@@ -56,6 +57,7 @@ namespace nebula
 			std::atomic<uint64_t> historyVersion = 0;
 
 			std::atomic<LogLevel> minLevel = LogLevel::Debug;
+			std::string filePath;
 			const std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();
 			// 最初にログを出したスレッドで作られるので、そのスレッドをメインスレッドとみなす
 			const DWORD mainThreadId = GetCurrentThreadId();
@@ -121,7 +123,26 @@ namespace nebula
 
 	void Logger::Initialize(const LogSettings& settings)
 	{
-		State().minLevel = settings.minLevel;
+		LogState& s = State();
+		s.minLevel = settings.minLevel;
+
+		auto file = std::make_shared<FileSink>();
+		if (file->Open(settings))
+		{
+			// それまでのログを書き切ってから、履歴をファイルの先頭にまとめて書く（同じログを二重に書かないため）
+			Flush();
+			std::lock_guard lock(s.historyMutex);
+			for (const LogRecord& record : s.history) { file->Write(record); }
+			s.filePath = file->GetPath();
+			// 履歴のロックを持ったまま足すので、その間に出たログも抜けずにファイルへ届く
+			AddSink(std::move(file));
+		}
+		else
+		{
+			Warning(LogCategories::Core, "Failed to open log file: {}", file->GetPath());
+		}
+
+		// exit や main の終わりでも、残ったログを書き切ってからスレッドを止める
 		std::atexit([] { Logger::Shutdown(); });
 	}
 
@@ -173,6 +194,8 @@ namespace nebula
 		std::lock_guard lock(s.sinkMutex);
 		s.sinks.erase(std::remove(s.sinks.begin(), s.sinks.end(), sink), s.sinks.end());
 	}
+
+	const std::string& Logger::GetFilePath() { return State().filePath; }
 
 	void Logger::Write(LogLevel level, LogCategory category, const char* file, uint32_t line, std::string message)
 	{

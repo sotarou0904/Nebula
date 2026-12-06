@@ -69,5 +69,8 @@ namespace nebula
 	struct LogSettings
 	{
 		LogLevel minLevel = LogLevel::Debug; // これより軽いログは出さない（実行中も Logger::SetLevel で変えられる）
+		std::string directory = "logs";      // 作業フォルダからの相対パスでもよい（UTF-8）
+		std::string fileName = "Nebula.log";
+		uint32_t keepHistory = 10;           // directory/history/ に残す前回までのログの数
 	};
 }

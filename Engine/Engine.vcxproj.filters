@@ -30,6 +30,9 @@
     <ClCompile Include="src\core\log\DebuggerSink.cpp">
       <Filter>src\core\log</Filter>
     </ClCompile>
+    <ClCompile Include="src\core\log\FileSink.cpp">
+      <Filter>src\core\log</Filter>
+    </ClCompile>
     <ClCompile Include="src\core\log\Logger.cpp">
       <Filter>src\core\log</Filter>
     </ClCompile>
@@ -51,6 +54,9 @@
       <Filter>src\core\debug</Filter>
     </ClInclude>
     <ClInclude Include="src\core\log\DebuggerSink.h">
+      <Filter>src\core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\log\FileSink.h">
       <Filter>src\core\log</Filter>
     </ClInclude>
     <ClInclude Include="src\core\log\Logger.h">

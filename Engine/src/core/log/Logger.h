@@ -41,7 +41,8 @@ namespace nebula
 	class Logger
 	{
 	public:
-		// 設定を反映し、プログラムの終了時に Shutdown が呼ばれるようにする
+		// 設定を反映してログファイルを開き、プログラムの終了時に Shutdown が呼ばれるようにする。
+		// それより前に出たログも、ファイルの先頭にまとめて書かれる。起動の最初に 1 回だけ呼ぶ
 		static void Initialize(const LogSettings& settings = {});
 		// 残っているログを書き切ってから、ログ専用スレッドを止める。以後のログはその場で直接書く
 		static void Shutdown();
@@ -54,6 +55,8 @@ namespace nebula
 
 		static void AddSink(std::shared_ptr<LogSink> sink);
 		static void RemoveSink(const std::shared_ptr<LogSink>& sink);
+		// 書いているログファイルのパス（UTF-8。開いていなければ空）
+		static const std::string& GetFilePath();
 
 		// 書式を済ませた 1 件を記録する。普段は下の Info などを使う
 		// （Assert のように、呼び出した場所を自分で渡したいときに直接呼ぶ）
